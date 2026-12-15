@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Marcellus", Georgia, serif;
+  --font-caps: "Cinzel", Georgia, serif;
+
+  --color-maroon: #5b171d;
+  --color-ink: #2e1b0f;
+  --color-gold: #b8893b;
+  --color-parchment: #f6e8c9;
+
+  --animate-hint: hint 1.8s ease-in-out infinite;
+  --animate-mote: mote 6s ease-in-out infinite;
+  --animate-petal: petal 9s linear infinite;
+  --animate-fire-glow: fireglow 1.8s ease-in-out infinite;
+  --animate-ember: ember 2.6s ease-out infinite;
+  --animate-breathe: breathe 14s ease-in-out infinite alternate;
+
+  @keyframes hint {
+    0%, 100% { transform: translateY(0); opacity: 0.65; }
+    50% { transform: translateY(7px); opacity: 1; }
+  }
+
+  @keyframes mote {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.2; }
+    50% { transform: translate3d(6px, -18px, 0) scale(1.15); opacity: 0.78; }
+  }
+
+  @keyframes petal {
+    0% { transform: translate3d(0, -10%, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.8; }
+    85% { opacity: 0.75; }
+    100% { transform: translate3d(24px, 110vh, 0) rotate(260deg); opacity: 0; }
+  }
+
+  @keyframes fireglow {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    45% { transform: scale(1.08); opacity: 0.8; }
+    75% { transform: scale(0.96); opacity: 0.65; }
+  }
+
+  @keyframes ember {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translate3d(-10px, -60px, 0) scale(0.2); opacity: 0; }
+  }
+
+  @keyframes breathe {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+}
+
+html {
+  background: #1c1009;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  font-family: var(--font-serif);
+}
+
+/* Soft vertical edge fade used on ultra-tall phones so the 9:16 stage blends into blurred surround */
+.stage-mask-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
