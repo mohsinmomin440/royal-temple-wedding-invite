@@ -10,8 +10,8 @@ const asset = (path) => import.meta.env.BASE_URL + path
 
 // How long one swipe takes to glide to the next page, in seconds. Bigger number = slower.
 export const motionSpeed = {
-  doorSeconds: 4.2, // first swipe: temple doors opening
-  sceneSeconds: 3.2, // every other page
+  doorSeconds: 5.2, // first swipe: temple doors opening
+  sceneSeconds: 4.2, // every other page
 }
 
 export const media = {
